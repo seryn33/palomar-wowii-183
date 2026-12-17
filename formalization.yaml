@@ -1,0 +1,113 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "WOWII 183 — Maximum degree and radius of the square"
+  description: >-
+    For a finite connected simple graph G on at least two vertices, let Ls(G) be the
+    maximum number of leaves of a spanning tree and b(G) the largest order of an induced
+    bipartite subgraph. The square G² joins distinct vertices at distance one or two in
+    G. We prove that the maximum degree of G² plus twice the radius of G² is at most
+    Ls(G) + b(G).
+  authors:
+    - name: "Samuel De Queiroz"
+      orcid: "0009-0003-7113-7784"
+      github: "seryn33"
+  license: "Apache-2.0"
+  responsible_maintainers: ["Samuel De Queiroz"]
+
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C05", "05C12"]
+
+sources:
+  - title: "A proof of WOWII Conjecture 183"
+    authors: ["Samuel De Queiroz"]
+    type: other
+    id: "https://github.com/seryn33/wowii-lean/blob/3f1dd0633dbf216d7aeb21e6657e935a42fbf129/README.md"
+    relationship: formalizes
+    note: >-
+      The result described in the Results section of wowii-lean is proved here
+      by porting the accompanying Lean development. No priority claim is made.
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc — Conjecture 183"
+    contributors:
+      - name: "E. DeLaViña"
+        role: "Register maintainer"
+    type: other
+    id: "https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/index.html"
+    relationship: background
+    note: >-
+      The source project reports an open entry pending review on 16–17 December 2026.
+      The register records an AI-assisted candidate proof from Mattia Calzavara dated 26
+      November 2026, still unreviewed.
+  - title: "Leaves, induced bipartite subgraphs and the square of a graph: a proof of Graffiti.pc Conjecture 183"
+    authors: ["Barlas Ardıç"]
+    type: paper
+    id: "doi:10.5281/zenodo.24696228"
+    location: "https://doi.org/10.5281/zenodo.24696228"
+    relationship: background
+    note: "A proof appeared in this Zenodo preprint on 30 November 2026. This package ports the wowii-lean proof."
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/e7cc25ef7907e85531f9d50f775cf9f341359c46/FormalConjectures/WrittenOnTheWallII/GraphConjecture183.lean"
+    relationship: builds-on
+    note: "Original formal-conjectures statement and source of the graph invariants at e7cc25ef7907e85531f9d50f775cf9f341359c46."
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/7f6ac51a36c2a1d07822dadf3ea994648a836516/FormalConjectures/WrittenOnTheWallII/GraphConjecture183.lean"
+    relationship: builds-on
+    note: "PR #10719 at 7f6ac51a36c2a1d07822dadf3ea994648a836516 supplies the exact advertised statement of WrittenOnTheWallII.GraphConjecture183.conjecture183."
+  - id: "https://github.com/seryn33/wowii-lean/blob/3f1dd0633dbf216d7aeb21e6657e935a42fbf129/WowiiLean/WOWII182_183.lean#L1550"
+    relationship: adapts
+    note: "Port of proof183 in WowiiLean/WOWII182_183.lean from seryn33/wowii-lean revision 3f1dd0633dbf216d7aeb21e6657e935a42fbf129, Lean 4.34.1."
+  - id: "https://github.com/seryn33/wowii-lean/blob/3f1dd0633dbf216d7aeb21e6657e935a42fbf129/Audit.lean#L15"
+    relationship: other
+    note: "audit183 checks proof183 directly against WrittenOnTheWallII.GraphConjecture183.conjecture183 with type_of%."
+
+status:
+  scope: >-
+    The inequality in Conjecture 183 is proved in full as
+    WrittenOnTheWallII.GraphConjecture183.conjecture183.
+    Both terms on the left of the Lean inequality are invariants of the square.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Samuel De Queiroz supervised the AI models that assisted with the proof. The source
+        describes this assistance as substantial and does not identify the original models.
+        OpenAI Codex assisted with the Lean 4.35.0 port, documentation and local checks.
+      prompting_notes: >-
+        Preserve the PR statement, port the existing proof to Mathlib alone and
+        check the local build, kernel replay and dependencies of the result.
+  notes: "The human author is responsible for the mathematics. The port makes no claim of independent discovery."
+
+fidelity:
+  divergences: >-
+    The theorem text is that of PR #10719. The port replaces FormalConjecturesUtil with
+    Mathlib and omits the repository category attribute. The definitions from
+    SpanningTree.lean and Induced.lean match the supplied excerpts. The complete
+    upstream library was unavailable for an independent revision check. In graphSquare,
+    adjacency means u ≠ v ∧ G.edist u v ≤ 2, reconstructed from SquareMetric.one_step
+    and expand in the source proof. Its upstream declaration text was unavailable for
+    comparison.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The upstream type check is audit183 at revision
+    3f1dd0633dbf216d7aeb21e6657e935a42fbf129. Local checks cover the statement text,
+    Lean build, kernel replay and permitted axioms. The PR review covers the
+    formal-conjectures change. No independent human review of this port is claimed.
+
+alignment:
+  namespace: "WrittenOnTheWallII.GraphConjecture183"
+  statements:
+    - source: "Written on the Wall II, Conjecture 183, formal-conjectures PR #10719"
+      lean: "WrittenOnTheWallII.GraphConjecture183.conjecture183"
+      module: "Solution"
+      status: proved
+      note: "Both terms on the left of the Lean inequality are invariants of the square."
+
+acknowledgements: "The Formal Conjectures Authors, the Lean community and Mathlib contributors."

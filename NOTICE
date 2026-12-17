@@ -1,0 +1,22 @@
+WOWII 183
+Copyright 2026 Samuel De Queiroz (Prompt ID)
+
+This package ports WowiiLean/WOWII182_183.lean from
+https://github.com/seryn33/wowii-lean/tree/3f1dd0633dbf216d7aeb21e6657e935a42fbf129
+to Lean 4.35.0 and Mathlib 4.35.0. The proof and this port were assisted by AI.
+
+The Formal Conjectures Authors, Apache License 2.0
+Copyright 2026 The Formal Conjectures Authors.
+Statement adapted for the Palomar module layout from
+https://github.com/google-deepmind/formal-conjectures/blob/7f6ac51a36c2a1d07822dadf3ea994648a836516/FormalConjectures/WrittenOnTheWallII/GraphConjecture183.lean
+Graph definitions from FormalConjecturesForMathlib/Combinatorics/SimpleGraph/
+(SpanningTree.lean and Induced.lean), reference revision
+https://github.com/google-deepmind/formal-conjectures/tree/e7cc25ef7907e85531f9d50f775cf9f341359c46
+The import and module structure have been changed for this standalone version.
+
+The two-colouring criterion in the proof is from Induced.lean.
+Its documentation has been reworded.
+
+In graphSquare, adjacency means u ≠ v ∧ G.edist u v ≤ 2, reconstructed from
+SquareMetric.one_step and expand in the source proof. Its upstream declaration
+text was unavailable for comparison.

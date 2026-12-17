@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "WrittenOnTheWallII.GraphConjecture183.conjecture183"
+  ],
+  "definition_names": [
+    "SimpleGraph.Ls",
+    "SimpleGraph.largestInducedBipartiteSubgraphSize",
+    "SimpleGraph.b",
+    "SimpleGraph.graphSquare"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
