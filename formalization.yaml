@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "WOWII 183 — Maximum degree and radius of the square"
+  name: "WOWII 183: Maximum degree and radius of the square"
   description: >-
     For a finite connected simple graph G on at least two vertices, let Ls(G) be the
     maximum number of leaves of a spanning tree and b(G) the largest order of an induced
@@ -29,7 +29,7 @@ sources:
     note: >-
       The result described in the Results section of wowii-lean is proved here
       by porting the accompanying Lean development. No priority claim is made.
-  - title: "Written on the Wall II, Conjectures of Graffiti.pc — Conjecture 183"
+  - title: "Written on the Wall II, Conjectures of Graffiti.pc: Conjecture 183"
     contributors:
       - name: "E. DeLaViña"
         role: "Register maintainer"
@@ -87,11 +87,10 @@ fidelity:
   divergences: >-
     The theorem text is that of PR #10719. The port replaces FormalConjecturesUtil with
     Mathlib and omits the repository category attribute. The definitions from
-    SpanningTree.lean and Induced.lean match the supplied excerpts. The complete
-    upstream library was unavailable for an independent revision check. In graphSquare,
-    adjacency means u ≠ v ∧ G.edist u v ≤ 2, reconstructed from SquareMetric.one_step
-    and expand in the source proof. Its upstream declaration text was unavailable for
-    comparison.
+    SpanningTree.lean and Induced.lean match the supplied excerpts. In graphSquare,
+    adjacency means u ≠ v ∧ G.edist u v ≤ 2. This definition is definitionally equal
+    (checked by rfl) to the corresponding definition in formal-conjectures at revision
+    e7cc25ef7907e85531f9d50f775cf9f341359c46; only the proofs of the symmetry and loopless fields, or minor syntax, differ.
 
 review:
   status: "self-assessed"
